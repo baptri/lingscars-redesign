@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LINGsCARS — Car & Van Leasing</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #09090b;
+    --surface: #111113;
+    --border: #1e1e24;
+    --text: #f0eeeb;
+    --muted: #6b6b75;
+    --accent: #00d4ff;
+    --accent2: #ff3c6e;
+    --display: 'Bebas Neue', sans-serif;
+    --body: 'DM Sans', sans-serif;
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { text-decoration: none; color: inherit; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px; height: 64px;
+    background: rgba(9,9,11,.85); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--display); font-size: 22px; letter-spacing: .08em;
+    color: var(--text);
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 32px; font-size: 13px; font-weight: 500; color: var(--muted); }
+  .nav-links a:hover { color: var(--text); transition: color .2s; }
+  .nav-cta {
+    padding: 9px 22px; background: var(--accent); color: #000;
+    border-radius: 8px; font-size: 13px; font-weight: 600;
+    transition: opacity .2s;
+  }
+  .nav-cta:hover { opacity: .85; }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    nav { padding: 0 20px; }
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; min-height: 100dvh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 100px 24px 60px;
+    overflow: hidden;
+  }
+  .mesh-canvas { position: absolute; inset: 0; z-index: 0; }
+  .hero-inner { position: relative; z-index: 2; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--accent); border: 1px solid rgba(0,212,255,.2);
+    padding: 5px 14px; border-radius: 100px; margin-bottom: 28px;
+  }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: blink 1.5s ease-in-out infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+  .hero h1 {
+    font-family: var(--display);
+    font-size: clamp(64px, 12vw, 140px);
+    line-height: .95; letter-spacing: .02em;
+    color: var(--text); margin-bottom: 24px;
+  }
+  .hero h1 em { color: var(--accent); font-style: normal; }
+  .hero p {
+    font-size: clamp(16px, 2vw, 19px); color: var(--muted);
+    max-width: 48ch; line-height: 1.6; margin: 0 auto 40px;
+  }
+  .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 14px 36px; background: var(--accent); color: #000;
+    font-weight: 700; font-size: 14px; border-radius: 10px;
+    transition: transform .2s, opacity .2s; letter-spacing: .02em;
+  }
+  .btn-primary:hover { opacity: .85; transform: translateY(-1px); }
+  .btn-secondary {
+    padding: 14px 36px; background: rgba(255,255,255,.06);
+    border: 1px solid var(--border); color: var(--text);
+    font-weight: 500; font-size: 14px; border-radius: 10px;
+    transition: background .2s;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,.1); }
+  .hero-stats {
+    display: flex; gap: 40px; justify-content: center; flex-wrap: wrap;
+    margin-top: 64px; padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+  .stat { text-align: center; }
+  .stat-num { font-family: var(--display); font-size: 36px; letter-spacing: .04em; color: var(--text); }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; letter-spacing: .06em; text-transform: uppercase; }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap { padding: 48px 0; border-top: 1px solid var(--border); overflow: hidden; }
+  .marquee-label { text-align: center; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 24px; }
+  .marquee-track { display: flex; width: max-content; animation: scroll-left 28s linear infinite; }
+  .marquee-track:hover { animation-play-state: paused; }
+  @keyframes scroll-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee-item {
+    padding: 0 40px; font-family: var(--display);
+    font-size: clamp(28px, 5vw, 44px); letter-spacing: .06em;
+    color: var(--muted); white-space: nowrap; transition: color .2s;
+  }
+  .marquee-item:hover { color: var(--text); }
+  .marquee-dot { color: var(--accent); padding: 0 4px; font-size: .6em; vertical-align: middle; }
+
+  /* ── SECTION BASE ── */
+  section { padding: 100px 24px; max-width: 1200px; margin: 0 auto; }
+  .section-tag { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+  .section-title { font-family: var(--display); font-size: clamp(40px, 6vw, 72px); line-height: 1; letter-spacing: .02em; margin-bottom: 16px; }
+  .section-sub { font-size: 17px; color: var(--muted); max-width: 52ch; line-height: 1.6; }
+
+  /* ── SERVICES GRID (spotlight cards) ── */
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1px; background: var(--border); border-radius: 20px; overflow: hidden; margin-top: 56px; }
+  .spot-card {
+    background: var(--surface); padding: 48px 36px;
+    position: relative; overflow: hidden; cursor: default;
+    transition: background .3s;
+  }
+  .spot-card::before {
+    content: ''; position: absolute; inset: -1px;
+    background: radial-gradient(circle 220px at var(--mx,50%) var(--my,50%), rgba(0,212,255,.07), transparent);
+    opacity: 0; transition: opacity .3s; pointer-events: none;
+  }
+  .spot-card:hover::before { opacity: 1; }
+  .card-icon { font-size: 28px; margin-bottom: 20px; }
+  .card-num { font-family: var(--display); font-size: 56px; color: rgba(240,238,235,.05); margin-bottom: 16px; line-height: 1; }
+  .spot-card h3 { font-size: 20px; font-weight: 600; margin-bottom: 10px; }
+  .spot-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .card-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 24px; font-size: 13px; color: var(--accent); font-weight: 500; }
+  .card-link::after { content: '→'; transition: transform .2s; }
+  .spot-card:hover .card-link::after { transform: translateX(4px); }
+
+  /* ── DEAL HIGHLIGHT ── */
+  .deal-section { padding: 100px 24px; }
+  .deal-inner {
+    max-width: 1200px; margin: 0 auto;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 24px; padding: 64px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+  }
+  @media (max-width: 768px) { .deal-inner { grid-template-columns: 1fr; gap: 40px; padding: 40px 24px; } }
+  .deal-badge { display: inline-block; background: rgba(255,60,110,.1); color: var(--accent2); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; padding: 5px 14px; border-radius: 100px; border: 1px solid rgba(255,60,110,.2); margin-bottom: 20px; }
+  .deal-title { font-family: var(--display); font-size: clamp(36px, 5vw, 56px); line-height: 1; letter-spacing: .02em; margin-bottom: 8px; }
+  .deal-price { font-family: var(--display); font-size: clamp(52px, 8vw, 80px); color: var(--accent); line-height: 1; letter-spacing: .02em; }
+  .deal-price span { font-family: var(--body); font-size: 18px; color: var(--muted); font-weight: 400; }
+  .deal-specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 32px 0; }
+  .deal-spec { background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: 10px; padding: 16px; text-align: center; }
+  .deal-spec-val { font-size: 18px; font-weight: 700; color: var(--text); }
+  .deal-spec-key { font-size: 11px; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: .08em; }
+  .deal-img-wrap { position: relative; }
+  .deal-img-wrap img { width: 100%; border-radius: 16px; display: block; }
+  .deal-glow { position: absolute; inset: -20px; background: radial-gradient(ellipse at center, rgba(0,212,255,.15), transparent 70%); z-index: -1; }
+
+  /* ── TRUST ── */
+  .trust-strip { padding: 64px 24px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .trust-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; }
+  .trust-item { text-align: center; }
+  .trust-val { font-family: var(--display); font-size: 44px; letter-spacing: .04em; color: var(--text); }
+  .trust-label { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+
+  /* ── FOOTER ── */
+  footer { padding: 60px 40px 40px; max-width: 1200px; margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+  @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+  .footer-brand { font-family: var(--display); font-size: 28px; letter-spacing: .06em; margin-bottom: 12px; }
+  .footer-brand span { color: var(--accent); }
+  .footer-desc { font-size: 14px; color: var(--muted); line-height: 1.6; max-width: 28ch; }
+  .footer-col h4 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul a { font-size: 14px; color: rgba(240,238,235,.6); transition: color .2s; }
+  .footer-col ul a:hover { color: var(--text); }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 24px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); flex-wrap: wrap; gap: 12px; }
+
+  /* ── CONTACT OVERLAY ── */
+  #contact-overlay {
+    display: none; position: fixed; inset: 0; z-index: 9999;
+    background: rgba(9,9,11,.96); backdrop-filter: blur(20px);
+    align-items: center; justify-content: center; flex-direction: column;
+    text-align: center; padding: 40px;
+  }
+  #contact-overlay.open { display: flex; }
+  .overlay-close {
+    position: absolute; top: 28px; right: 36px;
+    background: none; border: none; color: var(--muted);
+    font-size: 24px; cursor: pointer; transition: color .2s;
+    font-family: var(--body);
+  }
+  .overlay-close:hover { color: var(--text); }
+  .overlay-tag {
+    font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 20px;
+  }
+  .overlay-title {
+    font-family: var(--display); font-size: clamp(36px, 6vw, 64px);
+    line-height: 1; letter-spacing: .02em; margin-bottom: 12px;
+  }
+  .overlay-sub { font-size: 16px; color: var(--muted); max-width: 42ch; line-height: 1.6; margin: 0 auto 40px; }
+  .overlay-contacts { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+  .overlay-phone {
+    font-family: var(--display); font-size: clamp(32px, 5vw, 48px);
+    letter-spacing: .04em; color: var(--accent);
+  }
+  .overlay-email { font-size: 15px; color: var(--muted); transition: color .2s; }
+  .overlay-email:hover { color: var(--text); }
+  .overlay-site {
+    margin-top: 8px; padding: 12px 32px;
+    border: 1px solid rgba(0,212,255,.25); border-radius: 10px;
+    font-size: 14px; color: var(--accent); font-weight: 500;
+    transition: background .2s;
+  }
+  .overlay-site:hover { background: rgba(0,212,255,.07); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">LINGS<span>CARS</span></div>
+  <div class="nav-links">
+    <a href="/car-leasing">Car Leasing</a>
+    <a href="/van-leasing">Van Leasing</a>
+    <a href="/electric">Electric</a>
+    <a href="/brands">Brands</a>
+    <a href="/about">About</a>
+  </div>
+  <a href="/deals" class="nav-cta">Get Deals</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <canvas class="mesh-canvas" id="meshCanvas"></canvas>
+  <div class="hero-inner">
+    <div class="hero-badge">UK Car Leasing — No Hidden Fees</div>
+    <h1>Lease the<br><em>car</em> you want.</h1>
+    <p>Personal, business, electric. The UK's quirkiest car leasing site. Real deals, real fast. No hassle, no nonsense.</p>
+    <div class="hero-btns">
+      <a href="/car-leasing" class="btn-primary">I want a car</a>
+      <a href="/van-leasing" class="btn-secondary">I want a van</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">4,000+</div><div class="stat-label">Happy customers</div></div>
+      <div class="stat"><div class="stat-num">★ 5.0</div><div class="stat-label">Feefo rating</div></div>
+      <div class="stat"><div class="stat-num">0%</div><div class="stat-label">Hidden fees</div></div>
+      <div class="stat"><div class="stat-num">12wk</div><div class="stat-label">Avg delivery</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- BRANDS MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-label">Available brands</div>
+  <div class="marquee-track" id="marqueeTrack">
+    <span class="marquee-item">Audi<span class="marquee-dot">·</span></span>
+    <span class="marquee-item">BMW<span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Volkswagen<span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Renault<span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Skoda<span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Mercedes<span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Tesla<span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Kia<span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Hyundai<span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Ford<span class="marquee-dot">·</span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item">Audi<span class="marquee-dot">·</span></span>
+    <span class="marquee-item">BMW<span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Volkswagen<span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Renault<span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Skoda<span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Mercedes<span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Tesla<span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Kia<span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Hyundai<span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Ford<span class="marquee-dot">·</span></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="reveal">
+  <div class="section-tag">What we offer</div>
+  <div class="section-title">Every lease,<br>covered.</div>
+  <p class="section-sub">Whether you're looking for a personal runaround, a fleet of business vehicles, or going full electric — we've got deals ready to go.</p>
+  <div class="services-grid" id="spotGrid">
+    <div class="spot-card">
+      <div class="card-num">01</div>
+      <h3>Personal Car Leasing</h3>
+      <p>New car, fixed monthly payment, no depreciation worries. The smartest way to drive a brand-new vehicle.</p>
+      <a href="/personal" class="card-link">Browse personal deals</a>
+    </div>
+    <div class="spot-card">
+      <div class="card-num">02</div>
+      <h3>Business Car Leasing</h3>
+      <p>VAT-reclaimable leasing for sole traders and companies. Reduce your tax bill, drive better cars.</p>
+      <a href="/business" class="card-link">Browse business deals</a>
+    </div>
+    <div class="spot-card">
+      <div class="card-num">03</div>
+      <h3>Electric Vehicle Leasing</h3>
+      <p>Switch to electric and enjoy zero emissions, lower running costs, and instant torque. EVs available now.</p>
+      <a href="/electric" class="card-link">Browse EV deals</a>
+    </div>
+    <div class="spot-card">
+      <div class="card-num">04</div>
+      <h3>Short-Term Leasing</h3>
+      <p>Need a car for 1–6 months? Our short-term deals offer maximum flexibility without the long commitment.</p>
+      <a href="/short-term" class="card-link">Browse short-term</a>
+    </div>
+    <div class="spot-card">
+      <div class="card-num">05</div>
+      <h3>In-Stock Fast Delivery</h3>
+      <p>Already ordered, factory-confirmed, and waiting for you. Most arrive in 4–12 weeks. No endless waits.</p>
+      <a href="/in-stock" class="card-link">See in-stock cars</a>
+    </div>
+    <div class="spot-card">
+      <div class="card-num">06</div>
+      <h3>Poor Credit Leasing</h3>
+      <p>Credit history not perfect? We still work hard to find you a deal that fits. Talk to us, no judgment.</p>
+      <a href="/poor-credit" class="card-link">Learn more</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED DEAL -->
+<div class="deal-section">
+  <div class="deal-inner reveal">
+    <div>
+      <div class="deal-badge">Featured deal</div>
+      <div class="deal-title">Renault 4<br>Headline Deal</div>
+      <div class="deal-price">£213 <span>/ month inc VAT</span></div>
+      <div class="deal-specs">
+        <div class="deal-spec"><div class="deal-spec-val">24</div><div class="deal-spec-key">Month contract</div></div>
+        <div class="deal-spec"><div class="deal-spec-val">6mo</div><div class="deal-spec-key">Initial rental</div></div>
+        <div class="deal-spec"><div class="deal-spec-val">8k</div><div class="deal-spec-key">Miles / year</div></div>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:28px;">110kW Evolution+ · 52kWh Comfort Range · 5dr Auto · Business price £178 + VAT</p>
+      <a href="/renault" class="btn-primary" style="display:inline-block;">Get this deal</a>
+    </div>
+    <div class="deal-img-wrap">
+      <div class="deal-glow"></div>
+      <img src="https://prodimages.cdn.motorcompleteplatform.co.uk/media/cs2djdpd/plain-23.png?width=1200&quality=90&format=webp" alt="Renault 4 — LINGsCARS deal">
+    </div>
+  </div>
+</div>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-inner reveal">
+    <div class="trust-item">
+      <div class="trust-val">★ 5.0</div>
+      <div class="trust-label">Feefo independent<br>service rating</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-val">0%</div>
+      <div class="trust-label">Hidden fees.<br>Ever.</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-val">4k+</div>
+      <div class="trust-label">Happy customers<br>& counting</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-val">UK</div>
+      <div class="trust-label">Based team, real<br>humans, fast response</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">LINGS<span>CARS</span></div>
+      <p class="footer-desc">The UK's quirkiest car leasing site. No hidden fees. No hassle. Just epic deals and top customer service.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Leasing</h4>
+      <ul>
+        <li><a href="/personal">Personal</a></li>
+        <li><a href="/business">Business</a></li>
+        <li><a href="/electric">Electric</a></li>
+        <li><a href="/short-term">Short-term</a></li>
+        <li><a href="/van-leasing">Van leasing</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Brands</h4>
+      <ul>
+        <li><a href="/audi">Audi</a></li>
+        <li><a href="/bmw">BMW</a></li>
+        <li><a href="/renault">Renault</a></li>
+        <li><a href="/volkswagen">Volkswagen</a></li>
+        <li><a href="/all-brands">All brands →</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="/about">About us</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/terms">Terms</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 LINGsCARS.com Ltd · Registered in England & Wales</span>
+    <span>0191 460 9444 · <a href="mailto:ling@lingscars.com" style="color:var(--accent)">ling@lingscars.com</a></span>
+  </div>
+</footer>
+
+<!-- CONTACT OVERLAY (Konvert Studio) -->
+<div id="contact-overlay">
+  <button class="overlay-close" onclick="closeOverlay()">✕</button>
+  <div class="overlay-tag">Cette page est en cours de refonte</div>
+  <div class="overlay-title">Parlons de<br>votre projet.</div>
+  <p class="overlay-sub">Contactez-nous pour en savoir plus sur la refonte de votre site.</p>
+  <div class="overlay-contacts">
+    <a href="tel:0695276519" class="overlay-phone">06.95.27.65.19</a>
+    <a href="mailto:hello@konvert-studio.com" class="overlay-email">hello@konvert-studio.com</a>
+    <a href="https://konvert-studio.com" target="_blank" class="overlay-site">konvert-studio.com →</a>
+  </div>
+</div>
+
+<script>
+/* ── MESH GRADIENT HERO ── */
+(function(){
+  const canvas = document.getElementById('meshCanvas');
+  const ctx = canvas.getContext('2d');
+  let w, h, blobs;
+
+  function resize(){
+    w = canvas.width = canvas.offsetWidth;
+    h = canvas.height = canvas.offsetHeight;
+  }
+
+  function makeBlobs(){
+    return [
+      { x: w*.2, y: h*.3, vx:.4, vy:.3, r: w*.35, c: [0,212,255] },
+      { x: w*.7, y: h*.6, vx:-.3, vy:.4, r: w*.3, c: [0,80,200] },
+      { x: w*.5, y: h*.8, vx:.2, vy:-.5, r: w*.28, c: [80,0,180] },
+      { x: w*.9, y: h*.2, vx:-.4, vy:.3, r: w*.22, c: [0,160,255] },
+    ];
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    ctx.fillStyle = '#09090b';
+    ctx.fillRect(0,0,w,h);
+    blobs.forEach(b => {
+      b.x += b.vx; b.y += b.vy;
+      if(b.x < -b.r || b.x > w+b.r) b.vx *= -1;
+      if(b.y < -b.r || b.y > h+b.r) b.vy *= -1;
+      const g = ctx.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r);
+      g.addColorStop(0, `rgba(${b.c[0]},${b.c[1]},${b.c[2]},.18)`);
+      g.addColorStop(1, `rgba(${b.c[0]},${b.c[1]},${b.c[2]},0)`);
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,Math.PI*2); ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+
+  resize(); blobs = makeBlobs();
+  window.addEventListener('resize', () => { resize(); blobs = makeBlobs(); });
+  draw();
+})();
+
+/* ── SPOTLIGHT BORDER CARDS ── */
+document.querySelectorAll('.spot-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+});
+
+/* ── SCROLL REVEAL ── */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ── INTERNAL LINK INTERCEPTION ── */
+function openOverlay(){ document.getElementById('contact-overlay').classList.add('open'); }
+function closeOverlay(){ document.getElementById('contact-overlay').classList.remove('open'); }
+
+document.getElementById('contact-overlay').addEventListener('click', e => {
+  if(e.target === document.getElementById('contact-overlay')) closeOverlay();
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('a[href]').forEach(a => {
+    const href = a.getAttribute('href');
+    if(!href) return;
+    if(href.startsWith('mailto:') || href.startsWith('tel:') ||
+       href.startsWith('http') || href.startsWith('#') ||
+       href.startsWith('//')) return;
+    a.addEventListener('click', e => { e.preventDefault(); openOverlay(); });
+  });
+});
+
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeOverlay(); });
+</script>
+</body>
+</html>
